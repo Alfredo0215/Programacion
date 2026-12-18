@@ -181,6 +181,53 @@ Lectura: el paso bajó a la mitad, como se esperaba; ahora **domina el dibujo** 
 
 ---
 
+## Fase 4, versión para demo en vivo (archivada el 2026-11-26)
+Sustituida por la Fase 4 para vídeo de `PLAN-FLUIDOS.md` (Cambio de plan 2026-11-26). Se conserva tal como estaba.
+
+**Objetivo:** que la demo de 5 minutos salga igual en vivo que en el ensayo.
+**Entregable demostrable:** dos ensayos cronometrados de principio a fin sin tocar código, y la lista previa marcada.
+**Depende de:** Fase 2 (la Fase 3 es opcional; si no está, se salta el minuto 3). Se ejecuta después de las fases 5 y 6 (Cambio de plan 2026-11-26).
+**Escribe:** Alfredo ensaya; Claude escribió el guion (abajo) y lo ajusta a lo que exista.
+**Decisiones:** [Firme] la demo se ejecuta en Release + Ctrl+F5, como decidió la Fase 0 (F5 no se mide).
+**Tareas:**
+
+*Guion (5 min)*
+
+| Minuto | Qué se hace | Qué se dice |
+|---|---|---|
+| 0:00–0:45 | Abrir Mesa 4 → "Proyecto Final IA". El chorro ya se mueve. | "Es una simulación de fluido 2D con el método Stable Fluids de Jos Stam. En cada tick hace tres cosas: empujar, transportar y corregir la presión." |
+| 0:45–1:45 | Arrastrar tinta en varias direcciones; dejar que se arremoline y se disipe. | "La tinta no tiene animación propia: es un número por celda que el fluido transporta. Lo que ven son los datos pintados." |
+| 1:45–3:00 | Vista Presión → Vorticidad. Volver a Tinta, esperar a que se calme y apagar la proyección; arrastrar en línea recta; encenderla y repetir. | "Ocre es presión alta, ciruela baja. En la vorticidad, ocre gira como las agujas del reloj y ciruela al revés. Sin este paso, el empujón sigue recto y no se enrolla en remolinos: la presión es lo que obliga a que entre tanto fluido como sale, y eso es lo que lo hace comportarse como un líquido." (Esta parte se hace en la vista Tinta.) |
+| 3:00–4:15 | Activar el obstáculo; esperar la estela. | "El fluido rodea el círculo y detrás se sueltan remolinos alternos, como el humo detrás de un poste." |
+| 4:15–5:00 | Enseñar el Explorador de pruebas en verde, con los resultados de la ejecución hecha antes de la demo (no se pulsa "Ejecutar todas" en vivo: también lanzaría el diagnóstico, que es lento). Cierre. | "Las pruebas comprueban propiedades del método: que la proyección reduce la divergencia y que el transporte no inventa valores mayores que los que ya había." |
+
+*Respuestas de una frase*
+- **¿Qué es la presión aquí?** El número que el método calcula en cada celda para que entre tanto fluido como sale; su gradiente empuja de alta a baja presión.
+- **¿Por qué no explota aunque arrastre fuerte?** El transporte mira hacia atrás e interpola entre valores que ya existen, así que no inventa valores mayores con ningún paso de tiempo; y la fuerza del ratón tiene un tope, porque las fuerzas sí suben la velocidad en cada tick. Además, una prueba aplica 1000 pasos con fuerzas grandes y no aparece ningún NaN. (No se dice que la presión "no añade energía": eso vale para una proyección exacta, y esta es aproximada.)
+- **¿Por qué se apagan los remolinos?** Interpolar promedia vecinas en cada tick y eso suaviza el detalle; es una disipación numérica conocida del método.
+- **¿Dónde está la programación orientada a objetos?** `CFluido` encapsula el estado y las reglas, `CVistaFluido` traduce datos a color y el formulario solo conecta, así que la física se prueba sin pantalla.
+- **¿Es física exacta?** No: conserva la incompresibilidad de forma aproximada y puede perder o ganar mucha tinta (en la prueba, casi un 68 % en 200 ticks); sirve para gráficos, no para ingeniería.
+
+*Lista previa (el día de la demo)*
+- [ ] Compilado en la configuración decidida en la Fase 0, antes de llegar.
+- [ ] Tests ejecutados antes de la demo, para que el Explorador de pruebas ya muestre el verde. En el Explorador: agrupar por rasgo (*trait*) y ejecutar solo el grupo sin `Diagnostico`, o ejecutar `dotnet test ... --no-build --filter "TestCategory!=Diagnostico"` y abrir el Explorador después.
+- [ ] Portátil conectado a la corriente.
+- [ ] Ratón, no touchpad.
+- [ ] Probado con la resolución del proyector o de la pantalla duplicada.
+- [ ] En esa pantalla, Presión y Vorticidad se leen: ocre y ciruela se distinguen y los remolinos destacan sobre el fondo. Si se ven pálidas, se cambia la constante `ExponenteColor` de `CVistaFluido` de 1.0 a 0.7 (cambiar una constante no cuenta como cambiar código; ver Registro), se compila y se vuelve a mirar.
+- [ ] En esa pantalla, en Release + Ctrl+F5 y maximizado, el máximo de ms total es ≤ 10 (se activa la constante `bool` de medición de la Fase 1, se compila y se vuelve a apagar; cambiar una constante no cuenta como cambiar código). Si no lo es, la demo se hace con la ventana sin maximizar.
+- [ ] Comprobación del ritmo: abrir el panel 10 s y ver que "Ticks" sube unas 10 × los ticks/s medidos en la Fase 0 (~60).
+
+**Hecho cuando:** dos ensayos seguidos entran en 5:00 ± 0:30 sin errores y la lista está marcada.
+**Verificación:** manual, cronometrada.
+**Fuera de alcance:** cambiar código. Si el ensayo revela un fallo, se anota y se corrige en la fase que corresponde.
+**Riesgos:** te pasas de tiempo → recortar el minuto 3 (obstáculo) antes que el 2 (presión).
+**Qué debes entender:** las cinco respuestas de arriba, con tus palabras.
+**Punto de revisión:** ¿queda tiempo para la Fase 5?
+**Notas:**
+
+---
+
 ## Registro de decisiones archivado
 Filas reemplazadas o que solo describen cómo se midió en las fases 0 y 1. Las vigentes siguen en `PLAN-FLUIDOS.md`.
 

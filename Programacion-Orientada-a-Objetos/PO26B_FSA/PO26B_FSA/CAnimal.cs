@@ -1,20 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿//------------------------------------------------------------
+//Clase que representa a un animal.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
 
 namespace PO26B_FSA
 {
     internal class CAnimal : CSerVivo
     {
-
-
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Atributos.
-        //-------------------------------------------------------------------------
-
+        //---------------------------------------------------------------------
         protected int numExtremidades;
         protected string tipoSangre;
         protected int nivelInstinto;
@@ -22,11 +20,9 @@ namespace PO26B_FSA
         protected double peso;
         protected int sexo;
 
-
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Constructor.
-        //-------------------------------------------------------------------------
-
+        //---------------------------------------------------------------------
         public CAnimal(int altura, double peso, int sexo) : base()
         {
             this.altura = altura;

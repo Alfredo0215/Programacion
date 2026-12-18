@@ -1,3 +1,11 @@
+//------------------------------------------------------------
+//Clase que representa al ecosistema del acuario.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -29,17 +37,14 @@ namespace PO26B_FSA.Acuario
         {
             this.ancho = ancho;
             this.alto = alto;
-
             for (int i = 0; i < CParametros.PlantasIniciales; i++)
             {
                 AgregarPlanta();
             }
-
             for (int i = 0; i < CParametros.HerbivorosIniciales; i++)
             {
                 AgregarHerbivoro();
             }
-
             for (int i = 0; i < CParametros.DepredadoresIniciales; i++)
             {
                 AgregarDepredador();
@@ -60,33 +65,38 @@ namespace PO26B_FSA.Acuario
             {
                 return false;
             }
-
-            PointF p = PosicionAleatoria(CParametros.LadoPlanta);
-            entidades.Add(new CPlanta(p.X, p.Y));
+            PointF posicion = PosicionAleatoria(CParametros.LadoPlanta);
+            entidades.Add(new CPlanta(posicion.X, posicion.Y));
             return true;
         }
 
+        //---------------------------------------------------------------------
+        // Agrega un herbívoro con dirección al azar. Mismas reglas que
+        // AgregarPlanta.
+        //---------------------------------------------------------------------
         public bool AgregarHerbivoro()
         {
             if (entidades.Count >= CParametros.PoblacionMaxima)
             {
                 return false;
             }
-
-            PointF p = PosicionAleatoria(CParametros.LadoHerbivoro);
-            entidades.Add(new CHerbivoro(p.X, p.Y, AnguloAleatorio()));
+            PointF posicion = PosicionAleatoria(CParametros.LadoHerbivoro);
+            entidades.Add(new CHerbivoro(posicion.X, posicion.Y, AnguloAleatorio()));
             return true;
         }
 
+        //---------------------------------------------------------------------
+        // Agrega un depredador con dirección al azar. Mismas reglas que
+        // AgregarPlanta.
+        //---------------------------------------------------------------------
         public bool AgregarDepredador()
         {
             if (entidades.Count >= CParametros.PoblacionMaxima)
             {
                 return false;
             }
-
-            PointF p = PosicionAleatoria(CParametros.LadoDepredador);
-            entidades.Add(new CDepredador(p.X, p.Y, AnguloAleatorio()));
+            PointF posicion = PosicionAleatoria(CParametros.LadoDepredador);
+            entidades.Add(new CDepredador(posicion.X, posicion.Y, AnguloAleatorio()));
             return true;
         }
 
@@ -137,23 +147,20 @@ namespace PO26B_FSA.Acuario
             {
                 entidad.Actualizar(ancho, alto, azar);
             }
-
             // 2. Choques: el ecosistema detecta; cada entidad decide si come
             //    (Comer revisa PuedeComer y que ambas sigan vivas).
-            foreach (CEntidad a in entidades)
+            foreach (CEntidad comensal in entidades)
             {
-                foreach (CEntidad b in entidades)
+                foreach (CEntidad otra in entidades)
                 {
-                    if (a != b && a.GetLimites().IntersectsWith(b.GetLimites()))
+                    if (comensal != otra && comensal.GetLimites().IntersectsWith(otra.GetLimites()))
                     {
-                        a.Comer(b);
+                        comensal.Comer(otra);
                     }
                 }
             }
-
             // 3. Retirar a los muertos.
             entidades.RemoveAll(e => !e.EstaViva());
-
             // 4. Nacimientos en una lista aparte. El tope se revisa ANTES de
             //    llamar a Reproducirse, para que el padre no pague energía
             //    por una cría que no cabría.
@@ -164,22 +171,19 @@ namespace PO26B_FSA.Acuario
                 {
                     break;
                 }
-
                 CEntidad cria = entidad.Reproducirse(azar);
                 if (cria != null)
                 {
                     nacidos.Add(cria);
                 }
             }
-
             ticks++;
             if (ticks % CParametros.IntervaloPlanta == 0
                 && entidades.Count + nacidos.Count < CParametros.PoblacionMaxima)
             {
-                PointF p = PosicionAleatoria(CParametros.LadoPlanta);
-                nacidos.Add(new CPlanta(p.X, p.Y));
+                PointF posicion = PosicionAleatoria(CParametros.LadoPlanta);
+                nacidos.Add(new CPlanta(posicion.X, posicion.Y));
             }
-
             entidades.AddRange(nacidos);
         }
 

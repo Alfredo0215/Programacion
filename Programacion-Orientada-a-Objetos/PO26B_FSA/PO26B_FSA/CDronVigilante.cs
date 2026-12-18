@@ -1,23 +1,29 @@
+//------------------------------------------------------------
+//Clase que representa a un dron que recorre el perímetro del área.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
 using System.Drawing;
 using System.Windows.Forms;
 
 namespace PO26B_FSA
 {
-    //-------------------------------------------------------------------------
+    //---------------------------------------------------------------------
     // Dron que no rebota en diagonal: baja hasta el borde y recorre el
     // perímetro del área (este → norte → oeste → sur).
-    //-------------------------------------------------------------------------
+    //---------------------------------------------------------------------
     internal class CDronVigilante : CDron
     {
         //---------------------------------------------------------------------
-        // Métodos.
+        // Constructor.
         //---------------------------------------------------------------------
-
         public CDronVigilante(Control areaDesplazamiento) : base(areaDesplazamiento)
         {
             // En movimiento: texto #2B2A27 (el dron normal usa terracota).
             colorEnMovimiento = Color.FromArgb(43, 42, 39);
-
             // Empieza bajando en línea recta.
             norte = false;
             sur = true;
@@ -34,7 +40,6 @@ namespace PO26B_FSA
         {
             int limiteX = areaDesplazamiento.Width - TAMAÑO;
             int limiteY = areaDesplazamiento.Height - TAMAÑO;
-
             if (x <= 0 && y <= 0)
             {
                 // Esquina superior izquierda: baja.

@@ -1,3 +1,11 @@
+//------------------------------------------------------------
+//Clase abstracta que representa a una entidad del acuario.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
 using System;
 using System.Drawing;
 
@@ -32,13 +40,16 @@ namespace PO26B_FSA.Acuario
         }
 
         //---------------------------------------------------------------------
-        // Solo lectura.
+        // Solo lectura: energía actual.
         //---------------------------------------------------------------------
         public int GetEnergia()
         {
             return energia;
         }
 
+        //---------------------------------------------------------------------
+        // Solo lectura: true mientras la entidad sigue viva.
+        //---------------------------------------------------------------------
         public bool EstaViva()
         {
             return viva;
@@ -71,7 +82,6 @@ namespace PO26B_FSA.Acuario
             {
                 return false;
             }
-
             GanarEnergia(presa.SerComido());
             return true;
         }
@@ -89,6 +99,9 @@ namespace PO26B_FSA.Acuario
             return nutre;
         }
 
+        //---------------------------------------------------------------------
+        // Suma energía; lo usa Comer con la energía de la presa.
+        //---------------------------------------------------------------------
         protected void GanarEnergia(int cantidad)
         {
             energia += cantidad;
@@ -108,6 +121,9 @@ namespace PO26B_FSA.Acuario
             }
         }
 
+        //---------------------------------------------------------------------
+        // Marca la entidad como muerta; el ecosistema la retira en Paso().
+        //---------------------------------------------------------------------
         protected void Morir()
         {
             viva = false;

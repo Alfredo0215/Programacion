@@ -1,26 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿//------------------------------------------------------------
+//Clase que representa a una persona.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
+using System;
 
 namespace PO26B_FSA
 {
     internal class CPersona : CAnimal
     {
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Atributos.
-        //-------------------------------------------------------------------------
-
+        //---------------------------------------------------------------------
         protected string apellidoP;
         protected string apellidoM;
         protected int preferenciaSexual;
 
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Constructor.
-        //-------------------------------------------------------------------------
-
+        //---------------------------------------------------------------------
         public CPersona(int altura, double peso, int sexo) : base(altura, peso, sexo)
         {
             apellidoP = "";
@@ -38,11 +39,13 @@ namespace PO26B_FSA
         }
 
         //---------------------------------------------------------------------
-        // Sobreescribe la información tostring del objeto.
+        // Sobrescribe ToString: presenta a la persona con sus datos.
         //---------------------------------------------------------------------
         public override string ToString()
         {
-            return $"Hola, soy {nombre} {apellidoP} {apellidoM} y nací el {fechaNacimiento:d}. Mi altura fue de {altura} y mi peso fue de {peso}, y mi factor reproductivo es: {GetFactorReproductivo()}";
+            return $"Hola, soy {nombre} {apellidoP} {apellidoM} y nací el {fechaNacimiento:d}. " +
+                   $"Mi altura fue de {altura} y mi peso fue de {peso}, " +
+                   $"y mi factor reproductivo es: {GetFactorReproductivo()}";
         }
 
         //---------------------------------------------------------------------
@@ -57,12 +60,13 @@ namespace PO26B_FSA
         //---------------------------------------------------------------------
         // Registra a una persona.
         //---------------------------------------------------------------------
-        public void RegistrarPersona(string nombre, string apellidoP, string apellidoM, DateTime fechaNacimiento)
+        public void RegistrarPersona(string nombre, string apellidoP, string apellidoM,
+                                     DateTime fechaNacimiento)
         {
-            this.nombre = nombre ;
-            this.apellidoP = apellidoP ;
-            this.apellidoM = apellidoM; 
-            this.fechaNacimiento = fechaNacimiento ;
+            this.nombre = nombre;
+            this.apellidoP = apellidoP;
+            this.apellidoM = apellidoM;
+            this.fechaNacimiento = fechaNacimiento;
         }
 
         //---------------------------------------------------------------------

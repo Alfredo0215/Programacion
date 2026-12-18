@@ -1,39 +1,41 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿//------------------------------------------------------------
+//Clase que representa a una mujer.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
+using System;
 
 namespace PO26B_FSA
 {
     internal class CMujer : CPersona
     {
-
-
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Atributos.
-        //-------------------------------------------------------------------------
-
+        //---------------------------------------------------------------------
         private int cantidadOvulos;
+
         // static: una sola instancia compartida, para que dos objetos creados
         // en el mismo instante no reciban la misma semilla.
         private static Random numRandom = new Random();
 
-
+        //---------------------------------------------------------------------
+        // Constructor.
+        //---------------------------------------------------------------------
         public CMujer(int altura, double peso) : base(altura, peso, 0)
         {
             IniciaProduccionOvulos();
         }
 
         //---------------------------------------------------------------------
-        //  Inicia la Producción de Óvulos
+        // Genera la cantidad de óvulos (entre 1 y 2 millones) y la
+        // devuelve.
         //---------------------------------------------------------------------
-
         public int IniciaProduccionOvulos()
         {
             return cantidadOvulos = numRandom.Next(1000000, 2000000);
-            
         }
 
         //---------------------------------------------------------------------
@@ -44,6 +46,5 @@ namespace PO26B_FSA
         {
             return $"{cantidadOvulos / 1000000.0:0.##} millones de óvulos";
         }
-
     }
 }

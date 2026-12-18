@@ -1,39 +1,40 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿//------------------------------------------------------------
+//Clase que representa a un hombre.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
+using System;
 
 namespace PO26B_FSA
 {
     internal class CHombre : CPersona
     {
-
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // Atributos.
-        //-------------------------------------------------------------------------
+        //---------------------------------------------------------------------
         // static: una sola instancia compartida, para que dos objetos creados
         // en el mismo instante no reciban la misma semilla.
         private static Random numRandom = new Random();
 
-
         private int tasaProduccionEspermatozoides;
-        //-------------------------------------------------------------------------
-        // Constructor.
-        //-------------------------------------------------------------------------
 
-        public CHombre(int altura, double peso) :base (altura, peso, 1) 
+        //---------------------------------------------------------------------
+        // Constructor.
+        //---------------------------------------------------------------------
+        public CHombre(int altura, double peso) : base(altura, peso, 1)
         {
             IniciaProduccionEspermatozoides();
         }
+
         //---------------------------------------------------------------------
-        // Inicia la Producción de Espermatozoides
+        // Genera la tasa de producción de espermatozoides por día
+        // (entre 100 y 169 millones) y la devuelve.
         //---------------------------------------------------------------------
         public int IniciaProduccionEspermatozoides()
         {
-
-
             return tasaProduccionEspermatozoides = numRandom.Next(100, 170) * 1000000;
         }
 

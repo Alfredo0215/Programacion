@@ -3,12 +3,12 @@
 Formato: planificar-fases v1 · módulos: software
 
 ## Estado actual
-- Fase siguiente: 4, Guion + vídeo (pendiente de replanificar) [ ] · Fase 6 [x] (2026-11-26) · Fase 5 [x] (2026-11-26) · Fase 3 [x] (2026-11-25) · Fase 2 [x] (2026-11-25) · Fase 1 [x] (2026-11-25) · Fase 0 [x] (2026-11-25) · Última actualización: 2026-11-26
+- Fase siguiente: 4, Vídeo de la demo (replanificada el 2026-11-26) [ ] · Fase 6 [x] (2026-11-26) · Fase 5 [x] (2026-11-26) · Fase 3 [x] (2026-11-25) · Fase 2 [x] (2026-11-25) · Fase 1 [x] (2026-11-25) · Fase 0 [x] (2026-11-25) · Última actualización: 2026-11-26
 - Combinación vigente: 160×59, k = 20, SOR ω = 1.7, `NearestNeighbor` (constantes en `MesaDePracticas4.cs` y en `CFluidoTests.cs`). Confinamiento ε = 0.01 (`CFluido.EpsilonConfinamiento`). Flechas: V_ref 0.35 en la caja cerrada y 0.7 con el obstáculo (`CVistaFluido`).
 - Historial de las fases cerradas (decisiones completas, mediciones, sondas y filas archivadas del Registro): `PLAN-FLUIDOS-historial.md`. Solo hace falta leerlo para entender por qué se decidió algo; lo vigente está en este plan.
 - **Siguiente acción:**
-  1. Replanificar la Fase 4 con planificar-fases: la demo será un vídeo grabado en el PC de Alfredo y proyectado (ver Registro). El objetivo, la lista previa y el minuto 4:15 del guion actuales suponen una demo en vivo.
-  2. En esa replanificación, resolver las Preguntas abiertas (qué entra en el guion de las fases 2, 3, 5 y 6; programa y resolución del vídeo) y añadir a la lista previa la legibilidad de las flechas en la grabación de prueba (pendiente de la Fase 6).
+  1. Alfredo aprueba o rechaza la nueva estimación de la Fase 4 (1 h → 2 h) y responde las Preguntas abiertas (iniciales, voz, resolución del proyector).
+  2. Fase 4: instalar OBS, marcar la lista previa y hacer la grabación de prueba; aplicar los criterios [Validar en Fase 4] antes de las tomas finales.
 
 Leyenda: [ ] pendiente · [~] en curso · [h] hecho sin verificar · [x] verificado (fecha)
 Decisiones: [Firme] ya decidida · [Validar en Fase N] supuesto a comprobar
@@ -17,7 +17,7 @@ Modo de trabajo: `CLAUDE.md` de usuario y del proyecto. Excepción de este plan,
 
 **Hecho siempre incluye:** el `.csproj` principal compila con el MSBuild de Visual Studio, el proyecto de tests compila y `dotnet test ... --no-build` pasa (comandos en el `CLAUDE.md` del proyecto). Todo `.cs` nuevo está en `POO26B_FSA.csproj`.
 
-**Presupuesto:** ~11.5 h con Alfredo (eran ~10 h; ampliado el 2026-11-26 al añadir la Fase 6). Estimación por fase en el mapa; si una fase pasa de 1.5× su estimación, se para y se decide en el punto de revisión.
+**Presupuesto:** ~11.5 h con Alfredo (eran ~10 h; ampliado el 2026-11-26 al añadir la Fase 6; la replanificación de la Fase 4 propone ~12.5 h, pendiente de aprobación). Estimación por fase en el mapa; si una fase pasa de 1.5× su estimación, se para y se decide en el punto de revisión.
 
 ## Resumen de la arquitectura
 - **Decisión:** solucionador "Stable Fluids" de Stam (1999/2003) con valores en el centro de las celdas, cuadrícula rectangular Nx×Ny con celdas cuadradas (el panel mide 910×379, proporción ~2.4:1), `dt` constante por tick. Advección semi-lagrangiana con interpolación bilineal; proyección con k iteraciones de Gauss-Seidel; paredes de la caja como en Stam; sin paso de difusión (viscosidad). Un solo hilo. La cuadrícula es fija y se dibuja centrada con su proporción (franjas de fondo a los lados si el panel cambia de forma).
@@ -36,7 +36,7 @@ Modo de trabajo: `CLAUDE.md` de usuario y del proyecto. Excepción de este plan,
 | 3 | Obstáculo circular fijo que se activa y desactiva | Claude (Alfredo: diseñador) | 2 h | [x] 2026-11-25 |
 | 5 | Interruptor de *vorticity confinement*: los remolinos duran más | Claude (Alfredo: diseñador) | 1.5 h | [x] 2026-11-26 |
 | 6 | Flechas de velocidad sobre cualquier vista, con interruptor | Claude (Alfredo: diseñador) | 1.5 h | [x] 2026-11-26 |
-| 4 | Guion + vídeo grabado (pendiente de replanificar) | Alfredo (guion: Claude) | 1 h | [ ] |
+| 4 | Vídeo de ~5 min que se lee en otra pantalla | Alfredo (guion: Claude) | 2 h (propuesta; era 1 h) | [ ] |
 | — | Margen para imprevistos | — | 0.5 h | — |
 
 Las fases 0 a 2 bastan para una demo completa. La 3 añade lo vistoso. Las 5 y 6 son mejoras (la Fase 0 confirmó que la 5 no es requisito).
@@ -243,47 +243,67 @@ Detalle completo: `PLAN-FLUIDOS-historial.md`, sección "Fase 1".
 
 ---
 
-## Fase 4: Guion de la demo y ensayo  [ ]  (pendiente de replanificar: la demo es un vídeo)
-**Objetivo:** que la demo de 5 minutos salga igual en vivo que en el ensayo.
-**Entregable demostrable:** dos ensayos cronometrados de principio a fin sin tocar código, y la lista previa marcada.
-**Depende de:** Fase 2 (la Fase 3 es opcional; si no está, se salta el minuto 3). Se ejecuta después de las fases 5 y 6 (Cambio de plan 2026-11-26).
-**Escribe:** Alfredo ensaya; Claude escribió el guion (abajo) y lo ajusta a lo que exista.
-**Decisiones:** [Firme] la demo se ejecuta en Release + Ctrl+F5, como decidió la Fase 0 (F5 no se mide).
+## Fase 4: Vídeo de la demo  [ ]
+> **Cambio de plan (2026-11-26):** la fase se reescribe para un vídeo grabado en el PC de Alfredo y proyectado (Registro, 2026-11-25), en lugar de una demo en vivo. La versión anterior (guion de 5 min en vivo, lista con el tope de 10 ms) está archivada en `PLAN-FLUIDOS-historial.md`. Cambia: el guion abre con la escena más vistosa, añade las iniciales del grupo escritas con tinta, un antes/después de la proyección y lo observado en las fases 2, 3, 5 y 6; la lista previa sustituye el tope de 10 ms por el ritmo mientras se graba y añade una grabación de prueba para la compresión. Se resuelven las dos Preguntas abiertas anteriores. La estimación pasa de 1 h a 2 h (**pendiente de aprobación de Alfredo**).
+
+**Objetivo:** un vídeo de unos 5 minutos que, proyectado, se lea bien y haga visible lo difícil del método, no solo lo bonito.
+**Entregable demostrable:** el archivo de vídeo final, reproducido de principio a fin en pantalla completa.
+**Depende de:** fases 0 a 3, 5 y 6 (todas cerradas).
+**Escribe:** Alfredo graba, narra y une las tomas; Claude escribió el guion (abajo) y lo ajusta a lo que salga en la grabación de prueba.
+**Decisiones:**
+- [Firme] La demo es un vídeo, no una ejecución en vivo (Registro, 2026-11-25). Se graba en Release + Ctrl+F5, como decidió la Fase 0.
+- [Firme] **Los primeros 25 segundos son la escena más vistosa** (obstáculo, confinamiento y flechas, con la calle de Kármán ya formada). La explicación viene después. Motivo: la impresión se fija al principio, y el esfuerzo que percibe el público depende de lo que entiende (inferencia, conversación del 2026-11-26).
+- [Firme] **La dificultad se hace visible con un antes/después:** proyección apagada (el chorro va recto) frente a encendida (se enrolla), y una frase que dice qué calcula ese paso.
+- [Firme] **Toque personal sin código nuevo:** se escriben con tinta las iniciales del grupo y se deja que el fluido las deforme.
+- [Firme] El confinamiento se nombra en una frase honesta ("no es física, es una corrección"), sin comparación apagado/encendido. La comparación clara de la Fase 5 está en el tick ~3000 de la caja cerrada: pide ~50 s de espera por toma y no cabe en 5 minutos.
+- [Firme] Se graba **por tomas**, una por fila del guion, y se unen después. Un error repite solo su toma. Programa de grabación: OBS Studio (gratuito); editor para unir: Clipchamp, que viene con Windows 11 [volátil: comprobar que exporta a 1080p sin marca de agua al abrirlo; fuente: conocimiento de Claude, sin verificar, 2026-11-26]. Plan B si Clipchamp no sirve: una sola toma con OBS.
+- [Validar en Fase 4] **Resolución y calidad.** Salida de OBS a 1920×1080 (la resolución supuesta del proyector), filtro de escala Lanczos y la calidad más alta del modo simple (en inglés, "Indistinguishable Quality"). La pantalla se graba en 2560×1440 maximizada, así que las flechas de 1.5 px se reducen a ~1.1 px. Criterio, fijado antes de grabar: si en la grabación de prueba las flechas o el aviso de presión congelada no se leen en otra pantalla, se graba a 2560×1440 nativo. Si lo que falla es la palidez del color, se baja `ExponenteColor` a 0.7.
+- [Validar en Fase 4] **Ritmo mientras OBS graba.** OBS consume CPU. Con `MedirFluido = true` y OBS grabando, maximizado: si los ticks/s bajan de 57 (el 90 % de la Fase 0) o se ven tirones, se graba con la ventana sin maximizar. Sustituye al tope de 10 ms de la versión en vivo: en un vídeo, lo que se ve es el ritmo, no el tiempo por tick.
+- [Validar en Fase 4] **Las iniciales se leen.** La tinta pierde la mitad cada ~230 ticks (~3.7 s, por `DisipacionFluido` = 0.003) y el pincel también empuja el fluido. Criterio: en la grabación de prueba, las iniciales se leen completas durante al menos 1 s. Si no: menos letras y más grandes (al menos 25 de las 59 filas de alto), en la mitad derecha, lejos de la entrada del chorro. No se cambia `DisipacionFluido`: cambiaría todas las demás escenas.
+
 **Tareas:**
 
-*Guion (5 min)*
+*Guion (5 min; cada fila es una toma)*
 
-| Minuto | Qué se hace | Qué se dice |
+| Minuto | Qué se graba | Qué se dice |
 |---|---|---|
-| 0:00–0:45 | Abrir Mesa 4 → "Proyecto Final IA". El chorro ya se mueve. | "Es una simulación de fluido 2D con el método Stable Fluids de Jos Stam. En cada tick hace tres cosas: empujar, transportar y corregir la presión." |
-| 0:45–1:45 | Arrastrar tinta en varias direcciones; dejar que se arremoline y se disipe. | "La tinta no tiene animación propia: es un número por celda que el fluido transporta. Lo que ven son los datos pintados." |
-| 1:45–3:00 | Vista Presión → Vorticidad. Volver a Tinta, esperar a que se calme y apagar la proyección; arrastrar en línea recta; encenderla y repetir. | "Ocre es presión alta, ciruela baja. En la vorticidad, ocre gira como las agujas del reloj y ciruela al revés. Sin este paso, el empujón sigue recto y no se enrolla en remolinos: la presión es lo que obliga a que entre tanto fluido como sale, y eso es lo que lo hace comportarse como un líquido." (Esta parte se hace en la vista Tinta.) |
-| 3:00–4:15 | Activar el obstáculo; esperar la estela. | "El fluido rodea el círculo y detrás se sueltan remolinos alternos, como el humo detrás de un poste." |
-| 4:15–5:00 | Enseñar el Explorador de pruebas en verde, con los resultados de la ejecución hecha antes de la demo (no se pulsa "Ejecutar todas" en vivo: también lanzaría el diagnóstico, que es lento). Cierre. | "Las pruebas comprueban propiedades del método: que la proyección reduce la divergencia y que el transporte no inventa valores mayores que los que ya había." |
+| 0:00–0:25 | **Gancho.** Obstáculo, confinamiento y flechas en Sí; vista Vorticidad. Se empieza a grabar después de ~600 ticks, con la estela alterna ya formada. | "Esto no es una animación: es un fluido calculado unas 60 veces por segundo. El círculo es un poste, y detrás se sueltan remolinos alternos, como el humo detrás de un poste o el agua detrás de una piedra." |
+| 0:25–1:00 | Obstáculo, confinamiento y flechas en No; vista Tinta; Reiniciar. Sale el chorro. | "Usa el método Stable Fluids, de Jos Stam. La pantalla es una cuadrícula de 160 por 59 celdas. En cada tick el programa empuja el fluido, lo transporta y corrige la presión. La tinta es solo un número por celda que el fluido lleva consigo." |
+| 1:00–1:40 | Reiniciar. Escribir las iniciales del grupo con el ratón en la mitad derecha, rápido; dejar que se deformen. | "Cada trazo deja tinta y empuja el fluido. Nadie programó cómo se deforman las letras: sale de las ecuaciones." |
+| 1:40–2:40 | **Antes/después**, vista Tinta. Proyección No + Reiniciar, ~5 s de chorro. Proyección Sí + Reiniciar, ~5 s. | "Apago un solo paso, la proyección. El chorro sigue recto, sin remolinos nuevos. Lo enciendo y se enrolla. Ese paso resuelve en cada tick una ecuación para la presión que obliga a que en cada celda entre tanto fluido como sale. Eso es lo que hace que se comporte como un líquido." |
+| 2:40–3:30 | Caja cerrada con proyección. Vista Presión, luego Vorticidad; flechas en Sí. Pausar si hace falta para señalar. | "Ocre es presión alta y ciruela, baja: el fluido va de ocre a ciruela. En la vorticidad, ocre gira como las agujas del reloj y ciruela al revés. Las flechas salen de la velocidad: giran alrededor de las manchas, y el centro de cada remolino es de presión baja. Cálculos distintos cuentan lo mismo." |
+| 3:30–4:15 | Obstáculo Sí, flechas Sí; vista Presión, luego Vorticidad. Confinamiento Sí. | "Delante del círculo el fluido choca y se frena: presión alta. A los lados se acelera: presión baja. Detrás, remolinos que cambian de lado. El método pierde giro al interpolar; el confinamiento se lo devuelve con una fuerza extra. No es física: es una corrección para que se vea, y hay que decirlo así." |
+| 4:15–5:00 | Explorador de pruebas de Visual Studio con el verde de la ejecución hecha antes de grabar. Cierre. | "Las pruebas comprueban propiedades del método: que la proyección reduce la divergencia, que el transporte no inventa valores mayores que los que había y que mil pasos con fuerzas grandes no rompen la simulación. La física vive en una clase que no sabe nada de la pantalla; por eso se puede probar sola." |
 
-*Respuestas de una frase*
-- **¿Qué es la presión aquí?** El número que el método calcula en cada celda para que entre tanto fluido como sale; su gradiente empuja de alta a baja presión.
-- **¿Por qué no explota aunque arrastre fuerte?** El transporte mira hacia atrás e interpola entre valores que ya existen, así que no inventa valores mayores con ningún paso de tiempo; y la fuerza del ratón tiene un tope, porque las fuerzas sí suben la velocidad en cada tick. Además, una prueba aplica 1000 pasos con fuerzas grandes y no aparece ningún NaN. (No se dice que la presión "no añade energía": eso vale para una proyección exacta, y esta es aproximada.)
-- **¿Por qué se apagan los remolinos?** Interpolar promedia vecinas en cada tick y eso suaviza el detalle; es una disipación numérica conocida del método.
+*Respuestas de una frase (por si preguntan al proyectar)*
+- **¿Qué es la presión aquí?** El número que el método calcula en cada celda para que entre tanto fluido como sale; su gradiente empuja de presión alta a baja.
+- **¿Por qué el centro de un remolino es ciruela?** Para girar, el fluido necesita una fuerza hacia el centro, y se la da una presión más baja en el centro. Pasa gire hacia donde gire.
+- **¿Por qué no explota aunque arrastre fuerte?** El transporte mira hacia atrás e interpola entre valores que ya existen, así que no inventa valores mayores con ningún paso de tiempo; y la fuerza del ratón tiene un tope. Una prueba aplica 1000 pasos con fuerzas grandes y no aparece ningún NaN. (No se dice que la presión "no añade energía": eso vale para una proyección exacta, y esta es aproximada.)
+- **¿Por qué se apagan los remolinos sin confinamiento?** Interpolar promedia con las vecinas en cada tick y eso suaviza el detalle: es una disipación numérica conocida del método.
+- **¿Qué muestran las flechas?** Hacia dónde y qué tan rápido va el fluido en cada zona. Por encima de cierta rapidez todas miden lo mismo, y la escala cambia con el obstáculo.
 - **¿Dónde está la programación orientada a objetos?** `CFluido` encapsula el estado y las reglas, `CVistaFluido` traduce datos a color y el formulario solo conecta, así que la física se prueba sin pantalla.
-- **¿Es física exacta?** No: conserva la incompresibilidad de forma aproximada y puede perder o ganar mucha tinta (en la prueba, casi un 68 % en 200 ticks); sirve para gráficos, no para ingeniería.
+- **¿Es física exacta?** No: conserva la incompresibilidad de forma aproximada (queda ~5 % de la divergencia) y puede perder o ganar mucha tinta (casi 68 % en 200 ticks en la prueba). Sirve para gráficos, no para ingeniería.
+- **¿Qué hiciste tú?** El sentido de "IA" en el nombre: el código lo escribió Claude; Alfredo decidió el diseño, armó la interfaz en el diseñador y verificó cada fase a la vista. La forma de decirlo la elige Alfredo antes de grabar.
 
-*Lista previa (el día de la demo)*
-- [ ] Compilado en la configuración decidida en la Fase 0, antes de llegar.
-- [ ] Tests ejecutados antes de la demo, para que el Explorador de pruebas ya muestre el verde. En el Explorador: agrupar por rasgo (*trait*) y ejecutar solo el grupo sin `Diagnostico`, o ejecutar `dotnet test ... --no-build --filter "TestCategory!=Diagnostico"` y abrir el Explorador después.
-- [ ] Portátil conectado a la corriente.
+*Lista previa (antes de la toma final)*
+- [ ] Compilado en Release y abierto con Ctrl+F5.
+- [ ] Tests ejecutados antes de grabar: `dotnet test ... --no-build --filter "TestCategory!=Diagnostico"` y abrir el Explorador de pruebas después, o agrupar por rasgo en el Explorador y ejecutar solo el grupo sin `Diagnostico`.
+- [ ] El botón del obstáculo arranca con "Obstáculo: No" (con tilde). Si sigue "Obstaculo: No", se corrige el `Text` en el diseñador (nota de la Fase 3).
 - [ ] Ratón, no touchpad.
-- [ ] Probado con la resolución del proyector o de la pantalla duplicada.
-- [ ] En esa pantalla, Presión y Vorticidad se leen: ocre y ciruela se distinguen y los remolinos destacan sobre el fondo. Si se ven pálidas, se cambia la constante `ExponenteColor` de `CVistaFluido` de 1.0 a 0.7 (cambiar una constante no cuenta como cambiar código; ver Registro), se compila y se vuelve a mirar.
-- [ ] En esa pantalla, en Release + Ctrl+F5 y maximizado, el máximo de ms total es ≤ 10 (se activa la constante `bool` de medición de la Fase 1, se compila y se vuelve a apagar; cambiar una constante no cuenta como cambiar código). Si no lo es, la demo se hace con la ventana sin maximizar.
-- [ ] Comprobación del ritmo: abrir el panel 10 s y ver que "Ticks" sube unas 10 × los ticks/s medidos en la Fase 0 (~60).
+- [ ] OBS: lienzo y salida a 1920×1080, filtro Lanczos, calidad más alta del modo simple; micrófono probado con 10 s de voz.
+- [ ] Ritmo: `MedirFluido = true`, compilar, grabar 20 s maximizado y leer los ticks/s con OBS grabando (criterio arriba). Volver a `MedirFluido = false` y compilar antes de la toma final, o la etiqueta mostrará los ms en el vídeo.
+- [ ] Grabación de prueba (~1 min): las iniciales, la vista Presión con el aviso de presión congelada, la vorticidad con flechas en la caja cerrada y con el obstáculo. Verla en pantalla completa en **otra** pantalla (el proyector si se puede; si no, una TV u otro monitor). Se cumple si ocre y ciruela se distinguen, los remolinos destacan sobre el fondo, las flechas y el aviso se leen y las iniciales cumplen su criterio. Si no, se aplican los criterios de las decisiones [Validar en Fase 4].
 
-**Hecho cuando:** dos ensayos seguidos entran en 5:00 ± 0:30 sin errores y la lista está marcada.
-**Verificación:** manual, cronometrada.
-**Fuera de alcance:** cambiar código. Si el ensayo revela un fallo, se anota y se corrige en la fase que corresponde.
-**Riesgos:** te pasas de tiempo → recortar el minuto 3 (obstáculo) antes que el 2 (presión).
-**Qué debes entender:** las cinco respuestas de arriba, con tus palabras.
-**Punto de revisión:** ¿queda tiempo para la Fase 5?
+**Hecho cuando:** el vídeo final dura 5:00 ± 0:30, se reprodujo entero en pantalla completa en una pantalla distinta de la de grabación cumpliendo el criterio de la grabación de prueba, la lista previa está marcada, y Alfredo dice en voz alta las respuestas de una frase sin leerlas.
+**Verificación:** manual. Opcional y útil: enseñar el vídeo a alguien que no conozca el proyecto y preguntarle qué cambia al apagar la proyección. Si no sabe responder, la toma 1:40–2:40 necesita más claridad.
+**Fuera de alcance:** cambiar código. Cambiar una constante de la lista (`ExponenteColor`, `MedirFluido`) o el `Text` de un botón en el diseñador sí está permitido. Si la grabación revela un fallo, se anota y se corrige en la fase que corresponde.
+**Riesgos:**
+- Te pasas de tiempo → se recorta la toma 3:30–4:15 (obstáculo) antes que la del antes/después de la proyección, que es la que muestra la dificultad.
+- La compresión borra los tonos pálidos → criterio de resolución y `ExponenteColor`.
+- Las iniciales se borran antes de leerse → criterio de las iniciales.
+- OBS baja el ritmo → ventana sin maximizar.
+**Qué debes entender:** las respuestas de una frase, con tus palabras. Sobre todo: qué hace la proyección y por qué apagarla deja el chorro recto; y por qué en Presión y Vorticidad solo tienen significado el signo y la posición del color, no su intensidad (la escala es relativa al máximo de cada tick).
+**Punto de revisión:** tras la grabación de prueba, ¿hace falta algún recurso de reserva (1440p, `ExponenteColor`, menos letras, sin maximizar)? ¿Cabe en 5:30 o hay que recortar?
 **Notas:**
 
 ---
@@ -297,8 +317,9 @@ Detalle completo: `PLAN-FLUIDOS-historial.md`, sección "Fase 1".
 ## Preguntas abiertas
 | Pregunta | Supuesto mientras tanto | Cuándo se resuelve |
 |---|---|---|
-| ¿El guion incorpora lo observado en las fases 2, 3, 5 y 6 (presión baja en los núcleos; remanso delante del círculo; ocre = giro horario; comparación del confinamiento apagado y encendido en el tick ~3000; flechas)? ¿En qué vista van las flechas? | No: el guion queda como está | Al replanificar la Fase 4 |
-| ¿Con qué programa y a qué resolución se graba el vídeo? | En el monitor de Alfredo (2560×1440), maximizado | Al replanificar la Fase 4 (la compresión del vídeo puede borrar los degradados pálidos) |
+| ¿Qué se escribe con tinta: las iniciales de los integrantes o el nombre del grupo? | Las iniciales | Antes de la grabación de prueba |
+| ¿La voz va grabada en el vídeo o Alfredo narra en vivo sobre un vídeo mudo? | Grabada: el tiempo queda fijo | Antes de las tomas; si es en vivo, se ensaya dos veces la narración sobre el vídeo |
+| ¿Qué resolución tiene el proyector? | 1920×1080 | Si se puede saber antes de grabar; si es mayor, se graba a 2560×1440 |
 
 ## Registro de decisiones
 Las filas reemplazadas, o que solo describen cómo se midió en las fases 0 y 1, están en `PLAN-FLUIDOS-historial.md`.
@@ -367,9 +388,16 @@ Las filas reemplazadas, o que solo describen cómo se midió en las fases 0 y 1,
 | 2026-11-26 | 5 | Confinamiento al principio de `Paso()`, como fuente; en índices (i, j) sin cambiar el signo; se salta el anillo pegado al borde y el sólido | Aplicarlo después de proyectar | Como fuente, la proyección quita la divergencia que añade. El signo lo comprueba `Confinamiento_RefuerzaElGiro` |
 | 2026-11-26 | 6 | V_ref por escena: 0.35 en la caja cerrada, 0.7 con el obstáculo (= velocidad de entrada) | Una sola V_ref (0.35 o 0.7) | Decidido por Alfredo. Las escenas tienen velocidades ~10 veces distintas: con 0.35 el obstáculo se satura; con 0.7 el retorno de la caja queda en ~9 px. Coste: la escala cambia al alternar el obstáculo y los lados del círculo se saturan |
 | 2026-11-26 | 6 | Flechas `#2B2A27` en todas las vistas | `#F5F4EE` en la vista Tinta | Se leen sobre la tinta densa |
+| 2026-11-26 | 4 | Fase 4 reescrita para vídeo; la versión en vivo se archiva en el historial | Ajustar la versión en vivo | Su objetivo, su lista previa y su minuto 4:15 suponían una demo en vivo |
+| 2026-11-26 | 4 | El guion abre con la escena más vistosa (obstáculo + confinamiento + flechas) y hace visible la dificultad con el antes/después de la proyección | Empezar por la caja tranquila y explicar en orden | La impresión se fija al principio; el esfuerzo que percibe el público depende de lo que entiende (inferencia) |
+| 2026-11-26 | 4 | Iniciales del grupo escritas con tinta | Sin elemento personal | Da el toque divertido sin código nuevo |
+| 2026-11-26 | 4 | Confinamiento en una frase, sin comparación apagado/encendido | La comparación del tick ~3000 | Pide ~50 s de espera por toma y no cabe en 5 min |
+| 2026-11-26 | 4 | OBS a 1920×1080 con la calidad más alta, por tomas unidas en Clipchamp | Xbox Game Bar; una sola toma | Controla la calidad frente a la compresión; un error repite solo su toma |
+| 2026-11-26 | 4 | Ritmo con OBS grabando (≥ 57 ticks/s) en lugar del tope de 10 ms | Mantener el tope de 10 ms | Sin demo en vivo, lo que se ve en el vídeo es el ritmo, y OBS añade carga |
+| 2026-11-26 | 4 | Estimación de 1 h → 2 h (pendiente de aprobación de Alfredo) | 1 h | Grabación de prueba, tomas y unirlas no caben en 1 h |
 
 ## Riesgos globales
-- **Lentitud en vivo** → la Fase 0 mide en la configuración de la demo; lista previa de la Fase 4.
+- **Tirones en el vídeo** → la Fase 0 mide en la configuración de la demo; la lista previa de la Fase 4 mide el ritmo con OBS grabando.
 - **Saturación o pantalla vacía** → disipación, tope de fuerza, escena inicial y botón Reiniciar.
 - **NaN que estropea la imagen** → test de 1000 pasos con fuerzas grandes y tope de fuerza.
 - **Remolinos que se apagan** → *vorticity confinement* (Fase 5, interruptor).

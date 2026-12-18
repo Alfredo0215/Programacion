@@ -1,4 +1,12 @@
-﻿using System;
+﻿//------------------------------------------------------------
+//Clase del formulario de la mesa de prácticas 4 (acuario y fluidos).
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,14 +24,16 @@ namespace PO26B_FSA.Mesas_De_Practicas
 {
     public partial class MesaDePracticas4 : Form
     {
-
+        //---------------------------------------------------------------------
+        // Atributos del acuario (proyecto final).
+        //---------------------------------------------------------------------
         private CEcosistema ecosistema;
         // La pausa la decide el usuario; ocultar el panel es otra causa
         // (navegación). Por eso van separadas.
         private bool pausado;
 
         //---------------------------------------------------------------------
-        // Proyecto Final IA: fluidos. N, k y ω se fijan con el diagnóstico y
+        // Atributos del Proyecto Final IA: fluidos. N, k y ω se fijan con el diagnóstico y
         // la prueba de tiempo de la Fase 0 (PLAN-FLUIDOS.md).
         //---------------------------------------------------------------------
         private const int ColumnasFluido = 160;
@@ -72,14 +82,16 @@ namespace PO26B_FSA.Mesas_De_Practicas
         private int muestrasTomadas;
         private long ultimaEtiquetaMs = -1000;
 
+        //---------------------------------------------------------------------
+        // Constructor. Oculta los paneles y suscribe los eventos que el
+        // diseñador no conectó.
+        //---------------------------------------------------------------------
         public MesaDePracticas4()
         {
-
             InitializeComponent();
             PnlProyectoF.Visible = false;
             PnlProyectoFIA.Visible = false;
             PbxAcuario.Paint += PbxAcuario_Paint;
-
             // Se suscriben después de ocultar el panel, para no reaccionar a
             // ese primer cambio.
             PnlProyectoFIA.VisibleChanged += PnlProyectoFIA_VisibleChanged;
@@ -106,19 +118,25 @@ namespace PO26B_FSA.Mesas_De_Practicas
             elegido.Visible = mostrar;
         }
 
-
-
+        //---------------------------------------------------------------------
+        // Muestra u oculta el panel del acuario (proyecto final).
+        //---------------------------------------------------------------------
         private void BtnPractica2_Click(object sender, EventArgs e)
         {
             AlternarPractica(PnlProyectoF);
         }
 
-
-
+        //---------------------------------------------------------------------
+        // Muestra u oculta el panel de fluidos (Proyecto Final IA).
+        //---------------------------------------------------------------------
         private void BtnPractica4_Click(object sender, EventArgs e)
         {
             AlternarPractica(PnlProyectoFIA);
         }
+
+        //---------------------------------------------------------------------
+        // Un tick del acuario: avanza la simulación y la redibuja.
+        //---------------------------------------------------------------------
         private void TimerAcuario_Tick(object sender, EventArgs e)
         {
             // El Timer solo arranca después de crear el ecosistema
@@ -143,11 +161,17 @@ namespace PO26B_FSA.Mesas_De_Practicas
             PbxAcuario.Invalidate();
         }
 
+        //---------------------------------------------------------------------
+        // Al ocultar el panel, detiene el acuario; al mostrarlo, lo crea la
+        // primera vez y lo reanuda si el usuario no lo pausó.
+        //---------------------------------------------------------------------
         private void PnlProyectoF_VisibleChanged(object sender, EventArgs e)
         {
             if (!PnlProyectoF.Visible)
-            { TimerAcuario.Stop(); return; }
-
+            {
+                TimerAcuario.Stop();
+                return;
+            }
             // Se crea al mostrarse por primera vez: hasta entonces el Dock
             // no garantiza que PbxAcuario tenga su tamaño real.
             if (ecosistema == null)
@@ -155,7 +179,6 @@ namespace PO26B_FSA.Mesas_De_Practicas
                 ecosistema = new CEcosistema(PbxAcuario.ClientSize.Width, PbxAcuario.ClientSize.Height);
                 RefrescarAcuario();
             }
-
             // Volver al panel no anula una pausa del usuario.
             if (!pausado)
             {
@@ -195,20 +218,29 @@ namespace PO26B_FSA.Mesas_De_Practicas
             RefrescarAcuario();
         }
 
-        // Si el acuario está lleno, Agregar devuelve false y no pasa nada;
-        // los conteos ya lo muestran. Refrescar hace que se vea en pausa.
+        //---------------------------------------------------------------------
+        // Agrega una planta. Si el acuario está lleno, Agregar devuelve
+        // false y no pasa nada; los conteos ya lo muestran. Refrescar hace
+        // que se vea también en pausa.
+        //---------------------------------------------------------------------
         private void BtnAgregarPlanta_Click(object sender, EventArgs e)
         {
             ecosistema.AgregarPlanta();
             RefrescarAcuario();
         }
 
+        //---------------------------------------------------------------------
+        // Agrega un herbívoro, si cabe.
+        //---------------------------------------------------------------------
         private void BtnAgregarHerbivoro_Click(object sender, EventArgs e)
         {
             ecosistema.AgregarHerbivoro();
             RefrescarAcuario();
         }
 
+        //---------------------------------------------------------------------
+        // Agrega un depredador, si cabe.
+        //---------------------------------------------------------------------
         private void BtnAgregarDepredador_Click(object sender, EventArgs e)
         {
             ecosistema.AgregarDepredador();
@@ -228,13 +260,11 @@ namespace PO26B_FSA.Mesas_De_Practicas
                 DescartarTrazoFluido();
                 return;
             }
-
             if (fluido == null)
             {
                 CrearFluido();
                 relojFluido.Start();
             }
-
             // Volver al panel no anula una pausa del usuario.
             if (!fluidoPausado)
             {
@@ -242,8 +272,10 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
         // Escena inicial: cuadrícula vacía; el chorro de AgregarChorro() la
         // pone en marcha desde el primer tick.
+        //---------------------------------------------------------------------
         private void CrearFluido()
         {
             int filas = CVistaFluido.FilasPara(ColumnasFluido);
@@ -267,9 +299,8 @@ namespace PO26B_FSA.Mesas_De_Practicas
         private void TmrFluido_Tick(object sender, EventArgs e)
         {
             long inicio = relojFluido.ElapsedTicks;
-            int n = muestrasTomadas % MuestrasMedicion;
-            marcasTick[n] = inicio;
-
+            int indice = muestrasTomadas % MuestrasMedicion;
+            marcasTick[indice] = inicio;
             // Con el obstáculo, la entrada de la izquierda sustituye al chorro.
             if (!obstaculoFluido)
             {
@@ -278,16 +309,13 @@ namespace PO26B_FSA.Mesas_De_Practicas
             AplicarTrazoFluido();
             fluido.Paso();
             long trasPaso = relojFluido.ElapsedTicks;
-
             vistaFluido.Actualizar(fluido);
             PbxFluido.Refresh();
             long fin = relojFluido.ElapsedTicks;
-
-            msPaso[n] = AMilisegundos(trasPaso - inicio);
-            msDibujo[n] = AMilisegundos(fin - trasPaso);
-            msTotal[n] = AMilisegundos(fin - inicio);
+            msPaso[indice] = AMilisegundos(trasPaso - inicio);
+            msDibujo[indice] = AMilisegundos(fin - trasPaso);
+            msTotal[indice] = AMilisegundos(fin - inicio);
             muestrasTomadas++;
-
             ActualizarEtiquetaFluido();
         }
 
@@ -307,6 +335,9 @@ namespace PO26B_FSA.Mesas_De_Practicas
             trazoFluido.Add(e.Location);
         }
 
+        //---------------------------------------------------------------------
+        // Guarda la posición del ratón mientras se arrastra.
+        //---------------------------------------------------------------------
         private void PbxFluido_MouseMove(object sender, MouseEventArgs e)
         {
             if (arrastrandoFluido)
@@ -315,6 +346,9 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
+        // Termina el arrastre al soltar el botón izquierdo.
+        //---------------------------------------------------------------------
         private void PbxFluido_MouseUp(object sender, MouseEventArgs e)
         {
             // Lo que quede en el trazo se gasta en el siguiente tick.
@@ -324,6 +358,9 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
+        // Termina el arrastre y olvida las posiciones guardadas.
+        //---------------------------------------------------------------------
         private void DescartarTrazoFluido()
         {
             arrastrandoFluido = false;
@@ -344,25 +381,22 @@ namespace PO26B_FSA.Mesas_De_Practicas
             {
                 return;
             }
-
             int nx = fluido.GetNx();
             int ny = fluido.GetNy();
             Size control = PbxFluido.ClientSize;
-            Rectangle r = CVistaFluido.RectanguloDibujo(control, nx, ny);
+            Rectangle areaDibujo = CVistaFluido.RectanguloDibujo(control, nx, ny);
             Point ultimo = trazoFluido[trazoFluido.Count - 1];
-
-            if (r.Width > 0 && r.Height > 0)
+            if (areaDibujo.Width > 0 && areaDibujo.Height > 0)
             {
                 Point primero = trazoFluido[0];
-                double fu = (ultimo.X - primero.X) * (double)nx / r.Width;
-                double fv = (ultimo.Y - primero.Y) * (double)ny / r.Height;
+                double fu = (ultimo.X - primero.X) * (double)nx / areaDibujo.Width;
+                double fv = (ultimo.Y - primero.Y) * (double)ny / areaDibujo.Height;
                 double modulo = Math.Sqrt(fu * fu + fv * fv);
                 if (modulo > TopeFuerzaRaton)
                 {
                     fu *= TopeFuerzaRaton / modulo;
                     fv *= TopeFuerzaRaton / modulo;
                 }
-
                 celdasTrazo.Clear();
                 Point anterior = CVistaFluido.PantallaACelda(primero, control, nx, ny);
                 MarcarDisco(anterior);
@@ -372,14 +406,12 @@ namespace PO26B_FSA.Mesas_De_Practicas
                     MarcarSegmento(anterior, actual);
                     anterior = actual;
                 }
-
                 foreach (Point celda in celdasTrazo)
                 {
                     fluido.AsegurarTinta(celda.X, celda.Y, TintaPincel);
                     fluido.AgregarFuerza(celda.X, celda.Y, fu, fv);
                 }
             }
-
             // El último punto es el inicio del trazo del siguiente tick.
             trazoFluido.Clear();
             if (arrastrandoFluido)
@@ -388,8 +420,10 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
         // Recorre el segmento a pasos de una celda (los que pide el eje más
         // largo) y marca un disco en cada paso.
+        //---------------------------------------------------------------------
         private void MarcarSegmento(Point a, Point b)
         {
             int pasos = Math.Max(Math.Abs(b.X - a.X), Math.Abs(b.Y - a.Y));
@@ -402,8 +436,10 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
         // Las celdas fuera del interior se guardan igual: AgregarTinta y
         // AgregarFuerza no hacen nada con ellas.
+        //---------------------------------------------------------------------
         private void MarcarDisco(Point centro)
         {
             for (int dj = -RadioPincel; dj <= RadioPincel; dj++)
@@ -430,9 +466,11 @@ namespace PO26B_FSA.Mesas_De_Practicas
             DescartarTrazoFluido();
         }
 
+        //---------------------------------------------------------------------
         // Un CFluido nuevo vuelve a la escena inicial; el viejo lo libera el
         // recolector de basura. Respeta la pausa: si está en pausa, se ve la
         // cuadrícula vacía y "Ticks: 0" hasta que se reanude.
+        //---------------------------------------------------------------------
         private void BtnFluidoReiniciar_Click(object sender, EventArgs e)
         {
             DescartarTrazoFluido();
@@ -453,7 +491,6 @@ namespace PO26B_FSA.Mesas_De_Practicas
                 LblFluido.Text = $"Ticks: {fluido.GetTicks()}";
                 return;
             }
-
             if (relojFluido.ElapsedMilliseconds - ultimaEtiquetaMs >= 1000)
             {
                 ultimaEtiquetaMs = relojFluido.ElapsedMilliseconds;
@@ -474,17 +511,14 @@ namespace PO26B_FSA.Mesas_De_Practicas
                 LblFluido.Text = $"Ticks: {fluido.GetTicks()}";
                 return;
             }
-
             // Ticks/s: (cuantas − 1) intervalos entre la marca más vieja y la
             // más nueva de la ventana.
             int masNueva = (muestrasTomadas - 1) % MuestrasMedicion;
             int masVieja = (muestrasTomadas - cuantas) % MuestrasMedicion;
             double segundos = (marcasTick[masNueva] - marcasTick[masVieja]) / (double)Stopwatch.Frequency;
             double ticksPorSegundo = segundos > 0 ? (cuantas - 1) / segundos : 0;
-
             string area = $"área {PbxFluido.ClientSize.Width}×{PbxFluido.ClientSize.Height}";
             string reloj = $"reloj {relojFluido.ElapsedMilliseconds / 1000} s";
-
             LblFluido.Text =
                 $"Ticks: {fluido.GetTicks()} · ticks/s: {ticksPorSegundo:0.0} · " +
                 $"ms paso: {Media(msPaso, cuantas):0.00} / {Maximo(msPaso, cuantas):0.00} · " +
@@ -493,6 +527,9 @@ namespace PO26B_FSA.Mesas_De_Practicas
                 $"{fluido.GetNx()}×{fluido.GetNy()}, k = {fluido.GetIteraciones()} · {area} · {reloj}";
         }
 
+        //---------------------------------------------------------------------
+        // Dibuja el fluido. Refresh() e Invalidate() lanzan este evento.
+        //---------------------------------------------------------------------
         private void PbxFluido_Paint(object sender, PaintEventArgs e)
         {
             if (vistaFluido != null)
@@ -501,22 +538,37 @@ namespace PO26B_FSA.Mesas_De_Practicas
             }
         }
 
+        //---------------------------------------------------------------------
+        // Convierte ticks del Stopwatch a milisegundos.
+        //---------------------------------------------------------------------
         private static double AMilisegundos(long ticksReloj)
         {
             return ticksReloj * 1000.0 / Stopwatch.Frequency;
         }
 
+        //---------------------------------------------------------------------
+        // Media de los primeros "cuantas" valores del arreglo.
+        //---------------------------------------------------------------------
         private static double Media(double[] valores, int cuantas)
         {
             double suma = 0;
-            for (int i = 0; i < cuantas; i++) suma += valores[i];
+            for (int i = 0; i < cuantas; i++)
+            {
+                suma += valores[i];
+            }
             return suma / cuantas;
         }
 
+        //---------------------------------------------------------------------
+        // Máximo de los primeros "cuantas" valores del arreglo.
+        //---------------------------------------------------------------------
         private static double Maximo(double[] valores, int cuantas)
         {
             double maximo = 0;
-            for (int i = 0; i < cuantas; i++) maximo = Math.Max(maximo, valores[i]);
+            for (int i = 0; i < cuantas; i++)
+            {
+                maximo = Math.Max(maximo, valores[i]);
+            }
             return maximo;
         }
 
@@ -546,6 +598,9 @@ namespace PO26B_FSA.Mesas_De_Practicas
             RepintarFluido();
         }
 
+        //---------------------------------------------------------------------
+        // Enciende o apaga la proyección (paso que quita la divergencia).
+        //---------------------------------------------------------------------
         private void BtnFluidoProyección_Click(object sender, EventArgs e)
         {
             proyeccionFluido = !proyeccionFluido;
@@ -554,14 +609,19 @@ namespace PO26B_FSA.Mesas_De_Practicas
             RepintarFluido();
         }
 
+        //---------------------------------------------------------------------
+        // Actualiza la imagen con el estado actual y la pinta en el acto.
+        //---------------------------------------------------------------------
         private void RepintarFluido()
         {
             vistaFluido.Actualizar(fluido);
             PbxFluido.Refresh();
         }
 
+        //---------------------------------------------------------------------
         // Fase 3. Activado: círculo, entrada a la izquierda y salida a la
         // derecha. Desactivado: caja cerrada con el chorro, como antes.
+        //---------------------------------------------------------------------
         private void BtnFluidoObstaculo_Click(object sender, EventArgs e)
         {
             obstaculoFluido = !obstaculoFluido;
@@ -570,8 +630,10 @@ namespace PO26B_FSA.Mesas_De_Practicas
             RepintarFluido();
         }
 
+        //---------------------------------------------------------------------
         // Fase 5. Vorticity confinement: una fuerza que devuelve a los
         // remolinos el giro que les quita la interpolación. No es física.
+        //---------------------------------------------------------------------
         private void BtnFluidoConfinamiento_Click(object sender, EventArgs e)
         {
             confinamientoFluido = !confinamientoFluido;
@@ -579,8 +641,10 @@ namespace PO26B_FSA.Mesas_De_Practicas
             BtnFluidoConfinamiento.Text = confinamientoFluido ? "Confinamiento: Sí" : "Confinamiento: No";
         }
 
+        //---------------------------------------------------------------------
         // Fase 6. Flechas de velocidad encima de la vista actual. Se repinta
         // para que se vean (o se quiten) también en pausa.
+        //---------------------------------------------------------------------
         private void BtnFluidoFlechas_Click(object sender, EventArgs e)
         {
             flechasFluido = !flechasFluido;

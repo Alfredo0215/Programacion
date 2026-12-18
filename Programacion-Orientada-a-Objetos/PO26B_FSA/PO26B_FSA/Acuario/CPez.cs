@@ -1,3 +1,11 @@
+//------------------------------------------------------------
+//Clase abstracta que representa a un pez del acuario.
+//Programación Orientada a Objetos 26B.
+//Ingeniería en Computación.
+//Centro Universitario de la Costa.
+//FSA. 03/12/2026.
+//------------------------------------------------------------
+
 using System;
 using System.Drawing;
 
@@ -58,33 +66,27 @@ namespace PO26B_FSA.Acuario
             {
                 return;
             }
-
             if (espera > 0)
             {
                 espera--;
             }
-
             edad++;
             if (edad >= edadMaxima)
             {
                 Morir();
                 return;
             }
-
             GastarEnergia(CParametros.GastoPorTick);
             if (!EstaViva())
             {
                 return;
             }
-
             if (azar.NextDouble() < CParametros.ProbabilidadGiro)
             {
                 CambiarDireccion(azar.NextDouble() * 2 * Math.PI);
             }
-
             x += dx * velocidad;
             y += dy * velocidad;
-
             if (x < 0)
             {
                 x = 0;
@@ -95,7 +97,6 @@ namespace PO26B_FSA.Acuario
                 x = ancho - lado;
                 dx = -Math.Abs(dx);
             }
-
             if (y < 0)
             {
                 y = 0;
@@ -116,6 +117,9 @@ namespace PO26B_FSA.Acuario
             return new PointF(dx, dy);
         }
 
+        //---------------------------------------------------------------------
+        // Solo lectura: edad en ticks.
+        //---------------------------------------------------------------------
         public int GetEdad()
         {
             return edad;
@@ -131,7 +135,6 @@ namespace PO26B_FSA.Acuario
             {
                 return null;
             }
-
             GastarEnergia(CParametros.EnergiaCria);
             espera = CParametros.EsperaReproduccion;
             return CrearCria(azar.NextDouble() * 2 * Math.PI, CParametros.EnergiaCria);
